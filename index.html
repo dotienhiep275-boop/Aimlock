@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔫 AIMLOCK TOOL V2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        body {
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 2px solid #00ff41;
+            border-radius: 20px;
+            padding: 30px 25px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.15);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #00ff4133;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #00ff41;
+            font-size: 22px;
+            text-shadow: 0 0 10px #00ff4166;
+            letter-spacing: 2px;
+        }
+        .header p {
+            color: #00ff4199;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            background: #111;
+            border: 1px solid #00ff4166;
+            color: #00ff41;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px #00ff4111;
+        }
+        .btn:hover {
+            background: #00ff41;
+            color: #0a0a0a;
+            box-shadow: 0 0 30px #00ff4166;
+            transform: scale(1.02);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn.off {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: #ff004466;
+            color: #ff004466;
+        }
+        .btn.off:hover {
+            background: #111;
+            color: #ff004466;
+            box-shadow: none;
+            transform: none;
+        }
+        .file-area {
+            margin-top: 16px;
+            padding: 14px;
+            background: #0a0a0a;
+            border: 1px dashed #00ff4144;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .file-area input {
+            display: none;
+        }
+        .file-area label {
+            color: #00ff4199;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .file-area label:hover {
+            color: #00ff41;
+        }
+        .comment {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+        }
+        .comment input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #00ff4144;
+            background: #0a0a0a;
+            color: #00ff41;
+            font-size: 14px;
+            outline: none;
+        }
+        .comment input::placeholder {
+            color: #00ff4155;
+        }
+        .comment button {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            background: #00ff41;
+            color: #0a0a0a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .comment button:hover {
+            box-shadow: 0 0 30px #00ff4166;
+        }
+        .toast {
+            margin-top: 16px;
+            padding: 12px;
+            background: #00ff4111;
+            border: 1px solid #00ff4166;
+            border-radius: 10px;
+            color: #00ff41;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+        }
+        .toast.show {
+            display: block;
+            animation: blink 0.5s ease;
+        }
+        @keyframes blink {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #00ff4144;
+            font-size: 11px;
+            border-top: 1px solid #00ff4111;
+            padding-top: 14px;
+        }
+        .status {
+            color: #00ff41;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🔫 AIMLOCK V2</h1>
+        <p>⚡ BÁM ĐẦU ☠️ | ZL: 0347453688 | TikTok: @tienhiep275</p>
+    </div>
+
+    <div class="menu">
+        <div class="btn" onclick="showToast('🔒 REG LOCK → ĐÃ BẬT!')">🔒 REG LOCK</div>
+        <div class="btn" onclick="showToast('⚡ OPTIMIZER DEVICE → ĐÃ TỐI ƯU!')">⚡ OPTIMIZER DEVICE</div>
+        <div class="btn" onclick="showToast('🎯 HEADLOCK V2 → ĐÃ KÍCH HOẠT!')">🎯 HEADLOCK V2</div>
+        <div class="btn" onclick="showToast('🔄 FIX RUNG → ĐÃ SỬA!')">🔄 FIX RUNG</div>
+        <div class="btn" onclick="showToast('📦 EXTRACTLY → ĐANG GIẢI NÉN...')">📦 EXTRACTLY</div>
+        <div class="btn" onclick="showToast('💪 BUFFMAN → ĐÃ BUFF!')">💪 BUFFMAN</div>
+        <div class="btn" onclick="showToast('📥 IMPORT CONFIG → CHỌN FILE!')">📥 IMPORT CONFIG</div>
+    </div>
+
+    <div class="file-area">
+        <label for="fileInput">📂 Chọn File Từ Máy</label>
+        <input type="file" id="fileInput" onchange="showToast('✅ Đã chọn: ' + this.files[0].name)">
+    </div>
+
+    <div class="comment">
+        <input type="text" id="commentInput" placeholder="💬 Thêm bình luận...">
+        <button onclick="showToast('💬 Đã gửi: ' + document.getElementById('commentInput').value)">Gửi</button>
+    </div>
+
+    <div id="toast" class="toast">✅ Đã kích hoạt!</div>
+    <div class="status">🟢 Đang hoạt động | Phiên bản 2.0</div>
+    <div class="footer">⚠️ CHỈ DÙNG ĐỂ TEST • KHÔNG HACK THẬT</div>
+</div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
